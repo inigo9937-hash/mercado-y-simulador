@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b36">
+  <title>Explorador de escenarios e hipótesis</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="connectors.css">
+  <link rel="stylesheet" href="rationale.css">
+  <link rel="stylesheet" href="trajectory.css">
+  <link rel="stylesheet" href="news.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="shell hero-inner">
+      <div class="brand"><span class="brand-mark">E</span><span>EXPLORADOR DE ESCENARIOS E HIPÓTESIS</span></div>
+      <p class="eyebrow">Prueba distintas formas en que podría ir tu proyecto</p>
+      <h1>¿Qué tendría que pasar<br><em>para que tu proyecto funcione?</em></h1>
+      <p class="hero-copy">Una guía para pensar qué podría ayudar o dificultar tu proyecto. Elige un tema, explica qué cambio te importa y compara posibles resultados. No hace falta saber estadística, y el resultado no es una promesa.</p>
+      <div class="hero-chips"><span>Qué podría pasar</span><span>Qué puede ayudar o dificultar</span><span>Qué conviene averiguar primero</span></div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="notice"><strong>Esto no adivina el futuro.</strong> Las tarjetas son ejemplos y empiezan con números inventados. Elige solo las cosas que crees que pueden afectar al resultado; cambia los ejemplos por información real antes de usar el cálculo. Los datos del entorno, por sí solos, no demuestran que una cosa cause otra.</section>
+    <section class="privacy-strip"><span class="privacy-icon">⌑</span><div><strong>Tus datos se quedan aquí por defecto · sin cuenta</strong><p>El nombre del proyecto, tus cifras y tus resultados no se envían al usar el Explorador. Si activas la búsqueda opcional de noticias, se comparte el lugar y hasta cuatro temas de búsqueda con servicios externos; no se comparten tus cifras. No la actives si esos temas son privados.</p></div></section>
+    <section class="session-tools panel" aria-labelledby="session-tools-title"><div><p class="eyebrow">Opcional · solo en este dispositivo</p><h2 id="session-tools-title">Guardar una copia del trabajo</h2><p>«Guardar aquí» la deja solo en este navegador. «Descargar copia» crea un archivo en tu dispositivo para abrirlo después o compartirlo tú. No se envían tus cifras con estos botones.</p></div><div class="session-actions"><button id="save-session" class="button button-primary" type="button">Guardar aquí</button><button id="restore-session" class="button button-secondary" type="button">Recuperar guardado</button><button id="export-session" class="button button-secondary" type="button">Descargar copia</button><button id="import-session" class="button button-secondary" type="button">Abrir copia</button><button id="delete-session" class="text-button" type="button">Borrar guardado local</button><input id="session-file" type="file" accept="application/json,.json" hidden></div><p id="session-status" class="session-status" aria-live="polite">No se guarda nada automáticamente.</p></section>
+
+    <nav class="sim-menu" aria-label="Navegación del explorador">
+      <details id="sim-menu-details"><summary><span aria-hidden="true">☰</span> Menú del explorador</summary>
+        <div class="sim-menu-panel">
+          <div><b>Tu proyecto</b><a href="#area-menu">Elegir tema</a><a href="#setup-section">Qué quieres conseguir</a><a href="#factors-section">Qué puede cambiar el resultado</a><a href="#delay-section">Si empezamos tarde</a><a href="#joint-scenarios-section">Si pasan varias cosas a la vez</a></div>
+          <div><b>Buscar información</b><a href="#sources-section">Dónde buscar datos</a><a href="#connectors-section">Consultar algunos datos</a><a href="#news-section">Noticias (opcional)</a><a href="#evidence-section">Qué nos falta saber</a></div>
+          <div><b>Ver cómo podría ir</b><a href="#results-section">Resultados posibles</a><a href="#trajectory-section">Cómo cambia con el tiempo</a><a href="manual_simulador.md" target="_blank" rel="noopener">Abrir manual explicativo ↗</a></div>
+        </div>
+      </details>
+    </nav>
+
+    <section class="setup panel" id="setup-section">
+      <div class="section-heading"><div><p class="eyebrow">01 · Define el proyecto</p><h2>¿Qué quieres cambiar y cómo lo sabrás?</h2></div><span class="step">1 / 3</span></div>
+      <details id="area-menu" class="area-menu" open>
+        <summary>¿De qué tipo de proyecto se trata? <span>8 opciones</span></summary>
+        <div class="area-menu-grid">
+          <button type="button" data-sector-choice="social" aria-pressed="true"><b>Social / acogida</b><small>Servicios, comunidad, migración y acceso</small></button>
+          <button type="button" data-sector-choice="education" aria-pressed="false"><b>Educación / formación</b><small>Aprendizaje, participación y permanencia</small></button>
+          <button type="button" data-sector-choice="housing" aria-pressed="false"><b>Vivienda / urbanismo</b><small>Acceso, construcción y necesidades territoriales</small></button>
+          <button type="button" data-sector-choice="climate" aria-pressed="false"><b>Medioambiente / clima</b><small>Exposición, adaptación y riesgos ambientales</small></button>
+          <button type="button" data-sector-choice="health" aria-pressed="false"><b>Salud / cuidados</b><small>Acceso, capacidad y continuidad asistencial</small></button>
+          <button type="button" data-sector-choice="digital" aria-pressed="false"><b>Tecnología / digital</b><small>Adopción, accesibilidad e integración técnica</small></button>
+          <button type="button" data-sector-choice="infrastructure" aria-pressed="false"><b>Infraestructura / construcción</b><small>Obras, permisos, recursos y puesta en servicio</small></button>
+          <button type="button" data-sector-choice="custom" aria-pressed="false"><b>Otro / personalizado</b><small>Plantilla base para cualquier otra área</small></button>
+        </div>
+        <p id="area-menu-status" class="area-menu-status" aria-live="polite">Área actual: Social / acogida / comunidad</p>
+      </details>
+      <input id="sector" type="hidden" value="social">
+      <p class="current-area-label">Plantilla activa: <output id="sector-current">Social / acogida</output></p>
+      <div class="setup-grid">
+        <label class="field"><span>¿Cómo se llama tu idea?</span><input id="project-name" type="text" value="Proyecto de ejemplo" maxlength="80"></label>
+        <label class="field"><span>¿En qué lugar?</span><input id="geography" type="text" value="Bilbao municipio" maxlength="100" placeholder="Municipio, comarca, región…"></label>
+        <label class="field"><span>¿En cuánto tiempo?</span><select id="horizon"><option value="12">12 meses</option><option value="36" selected>36 meses</option><option value="60">60 meses</option></select></label>
+        <label class="field"><span>¿Qué cambio te importa?</span><input id="metric-name" type="text" value="Personas que completan su gestión" maxlength="90"></label>
+        <label class="field"><span>¿Cómo lo contarás?</span><input id="metric-unit" type="text" value="personas / periodo" maxlength="40"></label>
+        <label class="field"><span>¿Qué pasaría si no hacemos cambios?</span><div class="input-unit"><input id="baseline" type="number" min="0" step="any" value="100"><span id="unit-base">personas / periodo</span></div></label>
+        <label class="field"><span>¿Qué resultado sería suficiente?</span><div class="input-unit"><input id="target" type="number" min="0" step="any" value="120"><span id="unit-target">personas / periodo</span></div></label>
+      </div>
+      <p class="microcopy">Ejemplos: personas que terminan un trámite, alumnado que aprende algo, hogares que consiguen vivienda o menos problemas en el servicio. Elige el cambio que realmente te importa.</p>
+    </section>
+
+    <section id="delay-section" class="panel delay-panel" aria-labelledby="delay-title">
+      <div class="section-heading"><div><p class="eyebrow">Si puede empezar más tarde</p><h2 id="delay-title">¿Y si nos retrasamos?</h2></div><span class="source-badge">Opcional</span></div>
+      <details class="technical-details" id="delay-details"><summary>Quiero incluir un posible retraso (opcional)</summary>
+      <p class="intro">Pon cuánto podría durar el retraso y qué partes del proyecto afectaría. Si aún no lo sabes, déjalo pendiente. Los números no se basan en datos del calendario a menos que anotes una fuente.</p>
+      <div class="delay-grid">
+        <label>Posibilidad de que ocurra (%)<input id="delay-probability" type="number" min="0" max="100" step="1" value="0"></label>
+        <label>Si el retraso es corto (meses)<input id="delay-low" type="number" min="0" step="1" value="0"></label>
+        <label>Si dura lo que esperas (meses)<input id="delay-base" type="number" min="0" step="1" value="0"></label>
+        <label>Si se alarga mucho (meses)<input id="delay-high" type="number" min="0" step="1" value="0"></label>
+        <label class="delay-evidence">Fuente o fundamento del calendario<input id="delay-evidence" type="text" maxlength="180" placeholder="Cronograma, contrato, experiencia comparable…"></label>
+      </div>
+      <p id="delay-status" class="delay-status" aria-live="polite"></p>
+      </details>
+    </section>
+
+    <div class="workspace-grid">
+      <section id="factors-section" class="panel factors-panel">
+        <div class="section-heading"><div><p class="eyebrow">02 · Qué cosas podrían influir</p><h2>Qué cosas podrían cambiar el resultado</h2></div><button id="add-factor" class="button button-secondary" type="button">＋ Añadir otra cosa</button></div>
+        <p class="intro">Empieza quitando lo que no aplique. En cada tarjeta, cambia los números de ejemplo por tu mejor estimación; si no sabes, déjalo como pendiente y busca un dato. Solo se usan las tarjetas marcadas para incluirlas. Si el resultado de partida es cero, los cambios se cuentan en unidades; si es mayor que cero, en porcentaje.</p>
+        <p id="impact-mode-note" class="microcopy" aria-live="polite"></p>
+        <div class="factor-legend"><span><i class="dot dot-good"></i> Podría ayudar</span><span><i class="dot dot-risk"></i> Podría dificultar</span><span><i class="dot dot-event"></i> Solo si ocurre</span></div>
+        <div id="factors" class="factor-list"></div>
+        <div class="factor-footer"><span id="factor-count">0 variables</span><button id="reset-template" class="text-button" type="button">Volver a los ejemplos iniciales</button></div>
+      </section>
+
+      <aside class="panel method-panel">
+        <div class="horizon-pill">Plazo que has elegido: <strong id="horizon-label">36 meses</strong></div>
+        <details class="technical-details"><summary>¿Cómo se hacen estas cuentas? (opcional)</summary>
+          <p class="eyebrow">Para quien quiera ver más</p><h2>Qué hace el cálculo</h2>
+          <ol class="method-list">
+            <li><b>1</b><span>Prueba muchos valores posibles dentro de los rangos que introdujiste.</span></li>
+            <li><b>2</b><span>Para un hecho incierto (por ejemplo, un cambio legal) usa la posibilidad y el periodo que tú indiques.</span></li>
+            <li><b>3</b><span>Compara el resultado calculado con la meta que elegiste.</span></li>
+          </ol>
+          <div class="formula"><span>Regla según el punto de partida</span><strong>porcentaje o cantidad</strong></div>
+          <p class="caution">El cálculo no demuestra qué causa el resultado. Si los números son aproximaciones, el resultado también lo será. Si varias cosas pueden ocurrir juntas, represéntalas como situaciones posibles con sus propios porcentajes; esos porcentajes siguen siendo supuestos hasta que se validen.</p>
+        </details>
+      </aside>
+    </div>
+
+    <section id="joint-scenarios-section" class="panel joint-scenarios-panel" aria-labelledby="joint-scenarios-title">
+      <div class="section-heading"><div><p class="eyebrow">Opcional · para situaciones más complejas</p><h2 id="joint-scenarios-title">¿Y si varias cosas pasan a la vez?</h2></div></div>
+      <details class="technical-details" id="joint-details"><summary>Quiero probar una situación con varias cosas juntas</summary>
+        <p class="intro">Ponle un nombre y reparte entre las situaciones los porcentajes que crees posibles; deben sumar 100. Es una suposición del equipo, no una relación ya comprobada.</p>
+        <div class="section-heading"><span></span><button id="add-joint-scenario" class="button button-secondary" type="button">＋ Añadir situación</button></div>
+        <div id="joint-scenario-list" class="joint-scenario-list"></div>
+        <p id="joint-scenario-status" class="joint-scenario-status" aria-live="polite"></p>
+      </details>
+    </section>
+
+    <section id="sources-section" class="panel source-panel" aria-labelledby="sources-title">
+      <div class="section-heading"><div><p class="eyebrow">Fuentes de referencia</p><h2 id="sources-title">Fuentes para el área seleccionada</h2></div><span class="source-badge">Se actualiza al cambiar de sector</span></div>
+      <p class="intro">Enlaces para encontrar datos sobre el lugar y el tema de tu proyecto. Antes de usar una cifra, revisa de qué año es, a quiénes incluye y si mide realmente lo que necesitas.</p>
+      <div id="source-cards" class="source-grid"></div>
+      <p class="source-footnote">Catálogo inicial revisado el 5 de diciembre de 2026; la ficha de cada operación es la autoridad para su fecha de actualización y periodo de referencia. Ejemplos verificados: población Eustat con cortes anuales hasta 2025; tasa de ocupación consultada 2010–2024 (publicada en 2025); vivienda Eustat anual; proyecciones demográficas 2026–2045 (Euskadi y territorios históricos, no necesariamente municipios); renta personal Eustat con referencia 2024 y periodicidad anual. La cobertura y periodicidad cambian por tabla y pueden revisarse. Los avisos AEMET son señales vigentes hasta pasado mañana, no impactos ocurridos; Open-Meteo histórico es reanálisis modelado. SERPAVI ofrece estadísticas de alquiler según cobertura territorial y año de la edición; no es un inventario de vivienda disponible. SNPSAP/BDNS registra convocatorias y ayudas, que no equivalen a concesiones ni financiación confirmada. Una fuente oficial puede ser fiable para lo que mide, pero no necesariamente medir la variable del proyecto. Los datos contextuales no prueban relaciones causales: estas requieren una evaluación, un diseño comparativo o evidencia pertinente del piloto.</p>
+    </section>
+
+    <section id="connectors-section" class="panel connector-panel" aria-labelledby="connector-title">
+      <div class="section-heading"><div><p class="eyebrow">Opcional</p><h2 id="connector-title">Consultar algunos datos automáticamente</h2></div><span id="connector-status" class="source-badge" aria-live="polite">Sin actualizar</span></div>
+      <p class="intro">Puedes pedir algunos datos públicos. Solo se comparte el nombre del lugar con esas fuentes; tus números y resultados no se envían. Los datos describen el entorno, no lo que causará tu proyecto.</p>
+      <div class="connector-controls"><label class="auto-toggle"><input type="checkbox" id="connector-auto"><span><b>Actualizar automáticamente</b><small>Al abrir la app y como máximo una vez cada 24 h en este navegador.</small></span></label><div class="connector-actions"><button id="connector-refresh" class="button button-secondary" type="button">↻ Actualizar ahora</button><button id="connector-clear" class="text-button" type="button">Borrar caché local</button></div></div>
+      <div id="connector-cards" class="live-grid" aria-live="polite"></div>
+      <p class="source-footnote">Cobertura automática inicial: población, empleo y stock de vivienda de Eustat para municipios/zona de Euskadi; resumen meteorológico reciente mediante Open-Meteo (reanálisis, no observación de estación). Para otras áreas se mantienen las referencias manuales hasta verificar conectores específicos. No se altera ninguna hipótesis del modelo automáticamente.</p>
+    </section>
+
+    <section id="news-section" class="panel news-panel" aria-labelledby="news-title">
+      <div class="section-heading"><div><p class="eyebrow">Opcional</p><h2 id="news-title">¿Hay novedades que debamos revisar?</h2></div><span id="news-status" class="source-badge">Búsqueda de noticias desactivada</span></div>
+      <details class="technical-details" id="news-details"><summary>Buscar noticias antes de ver los resultados (opcional)</summary>
+      <p class="intro">La búsqueda muestra noticias como pistas para que las revises. No cambia los números del proyecto por sí sola.</p>
+      <label class="news-consent"><input id="news-consent" type="checkbox"><span><b>Buscar noticias en internet (opcional)</b><small>Si lo activas, Google News y GDELT reciben el nombre del lugar y hasta cuatro temas de búsqueda. No reciben tus números ni el resultado. No lo actives si esos temas son privados.</small></span></label>
+      <div id="news-results" class="news-results"><p class="news-empty">Activa la opción para consultar noticias antes de simular. La actualización automática del modelo al editar campos no consulta noticias.</p></div>
+      <section id="news-scenario-workbench" class="news-scenario-workbench" hidden aria-labelledby="news-scenario-title">
+        <div class="section-heading"><div><p class="eyebrow">Revisión humana · hipótesis provisional</p><h3 id="news-scenario-title">Probar noticia como posible evento</h3></div><button id="close-news-scenario" class="text-button" type="button">Cerrar</button></div>
+        <p id="news-scenario-source" class="scenario-source"></p>
+        <div class="news-scenario-grid">
+          <label>Variable o mecanismo relacionado<select id="news-related-variable"></select></label>
+          <fieldset class="news-review-checks"><legend>Revisión de fuente y alcance</legend><label><input id="news-check-source" type="checkbox"> Abrí y revisé la fuente original</label><label><input id="news-check-date" type="checkbox"> Separé la fecha del hecho de la fecha de publicación</label><label><input id="news-check-territory" type="checkbox"> Confirmé que afecta al territorio del proyecto</label><label><input id="news-check-validity" type="checkbox"> Comprobé si sigue vigente o si el hecho ocurrió</label></fieldset>
+          <label>Probabilidad del evento en la ventana elegida %<input id="news-probability" type="number" min="0" max="100" step="1" placeholder="Tu estimación"></label>
+          <label>Impacto bajo en el indicador <span data-news-impact-unit>%</span><input id="news-impact-low" type="number" step="any" placeholder="Tu estimación"></label>
+          <label>Impacto probable en el indicador <span data-news-impact-unit>%</span><input id="news-impact-base" type="number" step="any" placeholder="Tu estimación"></label>
+          <label>Impacto alto en el indicador <span data-news-impact-unit>%</span><input id="news-impact-high" type="number" step="any" placeholder="Tu estimación"></label>
+          <label>Evento posible desde el mes<input id="news-event-start" type="number" min="0" step="1" value="0"></label>
+          <label>Hasta el mes<input id="news-event-end" type="number" min="0" step="1"></label>
+        </div>
+        <p class="scenario-help">Los impactos son supuestos sobre el indicador del proyecto si el evento ocurre; la unidad se muestra junto a cada campo y depende de la línea base. No son el tamaño de la noticia ni datos publicados. La probabilidad y el rango los defines tú. Las casillas de revisión son anotaciones manuales, no verificaciones automáticas.</p>
+        <label class="mitigation-toggle"><input id="news-mitigation-enabled" type="checkbox"><span><b>Comparar también una respuesta posible</b><small>La respuesta se modela solo si ocurre el evento; introduce sus supuestos por separado.</small></span></label>
+        <div id="news-mitigation-fields" class="news-scenario-grid mitigation-fields" hidden>
+          <label>Prob. de que la respuesta funcione si ocurre el evento %<input id="news-response-probability" type="number" min="0" max="100" step="1" placeholder="Tu estimación"></label>
+          <label>Mejora baja del indicador <span data-news-impact-unit>%</span><input id="news-response-low" type="number" step="any" placeholder="Estimación"></label>
+          <label>Mejora probable del indicador <span data-news-impact-unit>%</span><input id="news-response-base" type="number" step="any" placeholder="Estimación"></label>
+          <label>Mejora alta del indicador <span data-news-impact-unit>%</span><input id="news-response-high" type="number" step="any" placeholder="Estimación"></label>
+        </div>
+        <div class="scenario-buttons"><button id="compare-news-scenario" class="button button-primary" type="button">Comparar escenarios</button><button id="apply-news-event" class="button button-secondary" type="button" disabled>Añadir evento provisional al modelo</button></div>
+        <div id="news-scenario-comparison" class="news-scenario-comparison" aria-live="polite"></div>
+      </section>
+      <p class="source-footnote">Las noticias pueden estar incompletas o hablar de otro lugar. Abre la fuente original y comprueba si el hecho ocurrió, cuándo y dónde.</p>
+      </details>
+    </section>
+
+    <section id="results-section" class="results-section">
+      <div class="section-heading results-heading"><div><p class="eyebrow">03 · Explora escenarios</p><h2 id="result-title">Resultado del proyecto</h2></div><button id="run-model" class="button button-primary" type="button">↻ Ver qué podría pasar</button></div>
+      <div class="kpi-grid">
+        <article class="kpi kpi-primary"><span class="kpi-label">Casos que llegan al objetivo</span><strong id="success-prob">—</strong><span id="success-note" class="kpi-note">Según los números que has puesto; no es una garantía.</span></article>
+        <article class="kpi"><span class="kpi-label">Resultado central aproximado</span><strong id="median-result">—</strong><span id="median-note" class="kpi-note">—</span></article>
+        <article class="kpi"><span class="kpi-label">Resultados posibles</span><strong id="range-result">—</strong><span class="kpi-note">Varían según los supuestos; no es un margen de error medido.</span></article>
+      </div>
+      <div class="results-grid">
+        <article class="panel chart-panel"><h3>Cuántos casos dieron cada resultado</h3><p class="subtext">Las barras muestran los resultados que salen al probar tus supuestos. La línea señala la meta.</p><canvas id="histogram" height="250" aria-label="Histograma de resultados simulados"></canvas><div class="chart-legend"><span><i class="legend-swatch"></i> Escenarios</span><span><i class="legend-line"></i> Umbral</span></div></article>
+        <article class="panel sensitivity-panel"><h3>¿Qué cosas hacen variar más el resultado?</h3><p class="subtext">Úsalo para decidir qué supuesto conviene revisar primero. No demuestra que sea la causa.</p><div id="sensitivity" class="sensitivity-list"></div></article>
+      </div>
+      <article id="trajectory-section" class="panel trajectory-panel">
+        <div class="section-heading"><div><p class="eyebrow">Una forma posible de verlo</p><h3>¿Cómo podría cambiar el resultado con el tiempo?</h3></div><span class="source-badge">Tres formas de avanzar</span></div>
+        <p class="subtext">Son tres maneras sencillas de repartir el mismo cambio a lo largo del tiempo; no son tres predicciones distintas.</p>
+        <canvas id="trajectory-chart" height="300" aria-label="Trayectorias simuladas del indicador a lo largo del horizonte"></canvas>
+        <div class="trajectory-legend"><span><i class="trajectory-swatch linear"></i>Poco a poco</span><span><i class="trajectory-swatch s-curve"></i>Lento al principio</span><span><i class="trajectory-swatch milestones"></i>Por etapas</span><span><i class="trajectory-target"></i>Meta</span><span><i class="trajectory-baseline"></i>Inicio</span><span><i class="trajectory-observed"></i>Dato real</span></div>
+        <div class="observation-entry"><label>Mes desde el inicio<input id="observation-month" type="number" min="0" step="1" value="1"></label><label>Valor observado<input id="observation-value" type="number" min="0" step="any" placeholder="Introduce el dato real"></label><button id="add-observation" class="button button-secondary" type="button">＋ Añadir medición</button><button id="clear-observations" class="text-button" type="button">Borrar mediciones</button></div>
+        <p class="observation-privacy">Las mediciones se mantienen solo en esta sesión del navegador; no se guardan ni se envían. Usa el mismo indicador, unidad y periodo que definiste arriba.</p>
+        <div id="observation-list" class="observation-list"></div>
+        <div id="observation-assessment" class="observation-assessment" aria-live="polite"></div>
+        <p id="trajectory-note" class="trajectory-note">Las bandas son incertidumbre simulada. Periodo de hitos, rampa lineal, curva S y momento de eventos son supuestos editables/idealizados, no datos observados.</p>
+      </article>
+      <div id="decision-card" class="decision-card rationale-card"><span class="decision-icon">↗</span><div><strong id="decision-heading">Lectura razonada · hipótesis actuales</strong><p id="decision-text">Completa el modelo para ver qué supuestos conviene validar primero.</p><ul id="decision-reasons" class="decision-reasons"></ul><p id="sustainability-note" class="sustainability-note">La sostenibilidad debe evaluarse por separado; esta herramienta no la certifica.</p></div></div>
+    </section>
+
+    <section id="evidence-section" class="panel data-panel">
+      <div class="section-heading"><div><p class="eyebrow">04 · De hipótesis a evidencia</p><h2>Qué datos recopilar</h2></div></div>
+      <div class="evidence-grid">
+        <div><span class="evidence-number">A</span><h3>Definición</h3><p>Zona, población objetivo, problema concreto, plazo y criterio de éxito acordado con quienes usarán o prestarán el servicio.</p></div>
+        <div><span class="evidence-number">B</span><h3>Línea base</h3><p>Medición actual del indicador y sus cambios recientes. Siempre que sea posible, series por territorio y grupo relevante.</p></div>
+        <div><span class="evidence-number">C</span><h3>Efecto de variables</h3><p>Registros administrativos, estudios, experiencia de proyectos comparables y entrevistas/pilotos para estimar cuánto afecta cada factor.</p></div>
+        <div><span class="evidence-number">D</span><h3>Calidad del dato</h3><p>Para cada cifra: fuente, fecha, geografía, definición, limitaciones y rango de incertidumbre. Mantener los supuestos visibles.</p></div>
+      </div>
+      <p class="privacy-note">Usa datos agregados y anonimizados cuando haya información sensible. No hace falta introducir nombres, expedientes ni datos personales para estimar la viabilidad.</p>
+    </section>
+  </main>
+  <footer class="shell footer"><span>Prototipo para comparar hipótesis, no para prometer resultados.</span><span>Modelo local · consultas públicas opcionales</span></footer>
+  <script src="app.js"></script>
+  <script src="connectors.js"></script>
+  <script src="news.js"></script>
+</body>
+</html>
