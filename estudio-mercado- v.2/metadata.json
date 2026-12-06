@@ -1,0 +1,6 @@
+{
+  "name": "Estudio de mercado y necesidades",
+  "description": "Guía paso a paso para definir a quién quieres ayudar, analizar alternativas, reunir evidencia y documentar una decisión antes de lanzar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
