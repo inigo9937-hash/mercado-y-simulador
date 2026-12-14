@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "initialization": "module",
+  "canvases": [
+    {
+      "id": "canvas",
+      "displayName": "Estudio de mercado",
+      "description": "Herramienta local para estudiar mercado, necesidades y decisiones previas al lanzamiento",
+      "actions": [
+        {
+          "name": "set_theme",
+          "description": "Change the canvas theme",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "theme": {
+                "type": "string",
+                "enum": ["light", "dark"]
+              }
+            },
+            "required": ["theme"]
+          }
+        },
+        {
+          "name": "get_status",
+          "description": "Get the current canvas status"
+        }
+      ]
+    }
+  ]
+}
